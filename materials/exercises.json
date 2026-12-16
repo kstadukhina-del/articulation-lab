@@ -1,0 +1,168 @@
+[
+  {
+    "id": "ex_en_theta",
+    "language": "en",
+    "phenomenon": "en_theta",
+    "title": "Межзубный /θ/: think, three, thank",
+    "instruction": "Слегка высуньте кончик языка между зубами. Выдыхайте воздух между языком и верхними зубами, голос не включайте. Сначала тяните изолированный звук [θθθ], затем произносите слова.",
+    "items": [
+      {"id": "ex_en_theta_1", "label": "think", "sub": "/θɪŋk/", "tts": "think"},
+      {"id": "ex_en_theta_2", "label": "three", "sub": "/θriː/", "tts": "three"},
+      {"id": "ex_en_theta_3", "label": "thank", "sub": "/θæŋk/", "tts": "thank"}
+    ]
+  },
+  {
+    "id": "ex_en_eth",
+    "language": "en",
+    "phenomenon": "en_eth",
+    "title": "Межзубный /ð/: this, that, mother",
+    "instruction": "Положение языка то же, что для /θ/, но с голосом: приложите пальцы к гортани и убедитесь, что чувствуется вибрация. Не заменяйте звук на [з] или [д].",
+    "items": [
+      {"id": "ex_en_eth_1", "label": "this", "sub": "/ðɪs/", "tts": "this"},
+      {"id": "ex_en_eth_2", "label": "that", "sub": "/ðæt/", "tts": "that"},
+      {"id": "ex_en_eth_3", "label": "mother", "sub": "/ˈmʌðə/", "tts": "mother"}
+    ]
+  },
+  {
+    "id": "ex_en_theta_eth",
+    "language": "en",
+    "phenomenon": "en_eth",
+    "title": "Контраст /θ/ — /ð/",
+    "instruction": "Произносите пары, меняя только работу голоса: язык остаётся между зубами. Следите, чтобы глухой звук не озвончался, а звонкий не оглушался.",
+    "items": [
+      {"id": "ex_en_theta_eth_1", "label": "thin — this", "sub": "/θɪn/ — /ðɪs/", "tts": "thin. this."},
+      {"id": "ex_en_theta_eth_2", "label": "bath — bathe", "sub": "/bɑːθ/ — /beɪð/", "tts": "bath. bathe."},
+      {"id": "ex_en_theta_eth_3", "label": "teeth — teethe", "sub": "/tiːθ/ — /tiːð/", "tts": "teeth. teethe."}
+    ]
+  },
+  {
+    "id": "ex_en_w",
+    "language": "en",
+    "phenomenon": "en_w",
+    "title": "Губно-велярный /w/: water, window, world",
+    "instruction": "Вытяните губы трубочкой, как для русского [у], и сразу перейдите к следующему гласному. Нижняя губа не должна касаться верхних зубов — иначе получится [в].",
+    "items": [
+      {"id": "ex_en_w_1", "label": "water", "sub": "/ˈwɔːtə/", "tts": "water"},
+      {"id": "ex_en_w_2", "label": "window", "sub": "/ˈwɪndəʊ/", "tts": "window"},
+      {"id": "ex_en_w_3", "label": "world", "sub": "/wɜːld/", "tts": "world"},
+      {"id": "ex_en_w_4", "label": "wine — vine", "sub": "/waɪn/ — /vaɪn/", "tts": "wine. vine."}
+    ]
+  },
+  {
+    "id": "ex_en_i_ii",
+    "language": "en",
+    "phenomenon": "en_i_ii",
+    "title": "Противопоставление ship — sheep",
+    "instruction": "Произносите пары, утрируя различие: /ɪ/ — краткий и расслабленный, /iː/ — долгий и напряжённый, губы растянуты в улыбке. Затем уменьшайте утрирование до естественного.",
+    "items": [
+      {"id": "ex_en_i_ii_1", "label": "ship — sheep", "sub": "/ʃɪp/ — /ʃiːp/", "tts": "ship. sheep."},
+      {"id": "ex_en_i_ii_2", "label": "sit — seat", "sub": "/sɪt/ — /siːt/", "tts": "sit. seat."},
+      {"id": "ex_en_i_ii_3", "label": "fill — feel", "sub": "/fɪl/ — /fiːl/", "tts": "fill. feel."}
+    ]
+  },
+  {
+    "id": "ex_en_ae_e",
+    "language": "en",
+    "phenomenon": "en_ae_e",
+    "title": "Противопоставление bad — bed",
+    "instruction": "Для /æ/ опустите нижнюю челюсть заметно ниже, чем для /e/; кончик языка у нижних зубов. Контролируйте раскрытие рта перед зеркалом.",
+    "items": [
+      {"id": "ex_en_ae_e_1", "label": "bad — bed", "sub": "/bæd/ — /bed/", "tts": "bad. bed."},
+      {"id": "ex_en_ae_e_2", "label": "sat — set", "sub": "/sæt/ — /set/", "tts": "sat. set."},
+      {"id": "ex_en_ae_e_3", "label": "land — lend", "sub": "/lænd/ — /lend/", "tts": "land. lend."}
+    ]
+  },
+  {
+    "id": "ex_en_ng",
+    "language": "en",
+    "phenomenon": "en_ng",
+    "title": "Заднеязычный носовой /ŋ/",
+    "instruction": "Прижмите заднюю часть языка к мягкому нёбу, кончик языка опущен к нижним зубам. Не добавляйте [г] или [к] в конце слова.",
+    "items": [
+      {"id": "ex_en_ng_1", "label": "sing", "sub": "/sɪŋ/", "tts": "sing"},
+      {"id": "ex_en_ng_2", "label": "thing", "sub": "/θɪŋ/", "tts": "thing"},
+      {"id": "ex_en_ng_3", "label": "win — wing", "sub": "/wɪn/ — /wɪŋ/", "tts": "win. wing."}
+    ]
+  },
+  {
+    "id": "ex_zh_ba_pa",
+    "language": "zh",
+    "phenomenon": "zh_aspiration",
+    "title": "Контраст ba — pa (p / pʰ)",
+    "instruction": "Держите листок бумаги перед губами. На ba листок не должен двигаться (звук глухой, без придыхания и без голоса на смычке), на pa — отклоняться от сильного выдоха.",
+    "items": [
+      {"id": "ex_zh_ba_pa_1", "label": "爸 bà", "sub": "/pa⁵¹/", "tts": "爸"},
+      {"id": "ex_zh_ba_pa_2", "label": "怕 pà", "sub": "/pʰa⁵¹/", "tts": "怕"},
+      {"id": "ex_zh_ba_pa_3", "label": "八 bā", "sub": "/pa⁵⁵/", "tts": "八"},
+      {"id": "ex_zh_ba_pa_4", "label": "趴 pā", "sub": "/pʰa⁵⁵/", "tts": "趴"}
+    ]
+  },
+  {
+    "id": "ex_zh_da_ta",
+    "language": "zh",
+    "phenomenon": "zh_aspiration",
+    "title": "Контраст da — ta и ge — ke",
+    "instruction": "Тот же приём с листком бумаги. Не озвончайте d и g: это глухие непридыхательные /t/ и /k/, а не русские [д] и [г].",
+    "items": [
+      {"id": "ex_zh_da_ta_1", "label": "大 dà", "sub": "/ta⁵¹/", "tts": "大"},
+      {"id": "ex_zh_da_ta_2", "label": "踏 tà", "sub": "/tʰa⁵¹/", "tts": "踏"},
+      {"id": "ex_zh_da_ta_3", "label": "哥 gē", "sub": "/kɤ⁵⁵/", "tts": "哥"},
+      {"id": "ex_zh_da_ta_4", "label": "科 kē", "sub": "/kʰɤ⁵⁵/", "tts": "科"}
+    ]
+  },
+  {
+    "id": "ex_zh_retroflex",
+    "language": "zh",
+    "phenomenon": "zh_retroflex",
+    "title": "Пары zhi — zi, chi — ci, shi — si",
+    "instruction": "Для zh, ch, sh поднимите кончик языка и отведите его назад к твёрдому нёбу; для z, c, s опустите кончик языка к нижним зубам. Гласный после этих согласных — не [и], а слоговой призвук.",
+    "items": [
+      {"id": "ex_zh_retroflex_1", "label": "知 zhī", "sub": "/ʈʂɻ̩⁵⁵/", "tts": "知"},
+      {"id": "ex_zh_retroflex_2", "label": "资 zī", "sub": "/tsɹ̩⁵⁵/", "tts": "资"},
+      {"id": "ex_zh_retroflex_3", "label": "池 chí", "sub": "/ʈʂʰɻ̩³⁵/", "tts": "池"},
+      {"id": "ex_zh_retroflex_4", "label": "词 cí", "sub": "/tsʰɹ̩³⁵/", "tts": "词"},
+      {"id": "ex_zh_retroflex_5", "label": "是 shì", "sub": "/ʂɻ̩⁵¹/", "tts": "是"},
+      {"id": "ex_zh_retroflex_6", "label": "四 sì", "sub": "/sɹ̩⁵¹/", "tts": "四"}
+    ]
+  },
+  {
+    "id": "ex_zh_tones",
+    "language": "zh",
+    "phenomenon": "zh_tones",
+    "title": "Четыре тона: mā — má — mǎ — mà",
+    "instruction": "Произносите слоги по одному, показывая контур тона рукой: 1-й — ровно и высоко, 2-й — вверх, 3-й — вниз и вверх, 4-й — резко вниз. После записи сравните свой контур высоты голоса с эталонным (экспериментальная функция).",
+    "items": [
+      {"id": "ex_zh_tones_1", "label": "妈 mā", "sub": "1-й тон · 55", "tts": "妈", "tone": 1},
+      {"id": "ex_zh_tones_2", "label": "麻 má", "sub": "2-й тон · 35", "tts": "麻", "tone": 2},
+      {"id": "ex_zh_tones_3", "label": "马 mǎ", "sub": "3-й тон · 214", "tts": "马", "tone": 3},
+      {"id": "ex_zh_tones_4", "label": "骂 mà", "sub": "4-й тон · 51", "tts": "骂", "tone": 4}
+    ]
+  },
+  {
+    "id": "ex_zh_neutral",
+    "language": "zh",
+    "phenomenon": "zh_tones",
+    "title": "Нейтральный тон",
+    "instruction": "Второй слог произносится кратко и слабо, без собственного контура; его высота зависит от тона первого слога. Не растягивайте второй слог.",
+    "items": [
+      {"id": "ex_zh_neutral_1", "label": "妈妈 māma", "sub": "мама", "tts": "妈妈"},
+      {"id": "ex_zh_neutral_2", "label": "爸爸 bàba", "sub": "папа", "tts": "爸爸"},
+      {"id": "ex_zh_neutral_3", "label": "谢谢 xièxie", "sub": "спасибо", "tts": "谢谢"}
+    ]
+  },
+  {
+    "id": "ex_zh_syllables",
+    "language": "zh",
+    "phenomenon": "zh_initials_finals",
+    "title": "Повторение слогов: инициали и финали",
+    "instruction": "Повторяйте слоги вслед за образцом. Для ü держите язык как для [и], а губы округляйте как для [у]. Различайте переднеязычный -n и заднеязычный -ng.",
+    "items": [
+      {"id": "ex_zh_syllables_1", "label": "女 nǚ", "sub": "/ny²¹⁴/", "tts": "女"},
+      {"id": "ex_zh_syllables_2", "label": "鱼 yú", "sub": "/y³⁵/", "tts": "鱼"},
+      {"id": "ex_zh_syllables_3", "label": "七 qī", "sub": "/tɕʰi⁵⁵/", "tts": "七"},
+      {"id": "ex_zh_syllables_4", "label": "人 rén", "sub": "/ʐən³⁵/", "tts": "人"},
+      {"id": "ex_zh_syllables_5", "label": "身 shēn", "sub": "/ʂən⁵⁵/", "tts": "身"},
+      {"id": "ex_zh_syllables_6", "label": "生 shēng", "sub": "/ʂəŋ⁵⁵/", "tts": "生"}
+    ]
+  }
+]

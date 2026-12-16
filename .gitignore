@@ -1,0 +1,21 @@
+# Данные участников: база и записи голоса не публикуются
+data/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Редакторы и ОС
+.DS_Store
+.idea/
+.vscode/
+.claude/
+
+# Секреты Streamlit
+.streamlit/secrets.toml
+
+# Исходный текст задания (рабочий файл, не часть проекта)
+Анализ.txt

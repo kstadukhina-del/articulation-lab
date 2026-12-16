@@ -1,0 +1,89 @@
+{
+  "language": "en",
+  "title": "Английский язык",
+  "tts_lang": "en-GB",
+  "note": "Транскрипция дана по британской норме (RP). Слова отобраны как типичные иллюстрации явления для русскоязычных учащихся.",
+  "phenomena": [
+    {
+      "id": "en_theta",
+      "title": "Звук /θ/",
+      "short": "/θ/",
+      "description": "Межзубный глухой фрикативный согласный. Типичная замена у русскоязычных — [с], [ф] или [т].",
+      "criteria": ["articulation", "tongue", "voicing"],
+      "recommendation": "Упражнения на межзубную артикуляцию: кончик языка между зубами, воздух проходит между языком и верхними зубами, голос не включается.",
+      "items": [
+        {"id": "en_theta_think", "text": "think", "ipa": "/θɪŋk/", "gloss": "думать"},
+        {"id": "en_theta_three", "text": "three", "ipa": "/θriː/", "gloss": "три"},
+        {"id": "en_theta_thank", "text": "thank", "ipa": "/θæŋk/", "gloss": "благодарить"},
+        {"id": "en_theta_bath", "text": "bath", "ipa": "/bɑːθ/", "gloss": "ванна"}
+      ]
+    },
+    {
+      "id": "en_eth",
+      "title": "Звук /ð/",
+      "short": "/ð/",
+      "description": "Межзубный звонкий фрикативный согласный. Типичная замена — [з], [д] или [в].",
+      "criteria": ["articulation", "tongue", "voicing"],
+      "recommendation": "Упражнения на межзубную артикуляцию с голосом: положение языка как для /θ/, но с включением голосовых связок; контраст /θ/ — /ð/.",
+      "items": [
+        {"id": "en_eth_this", "text": "this", "ipa": "/ðɪs/", "gloss": "этот"},
+        {"id": "en_eth_that", "text": "that", "ipa": "/ðæt/", "gloss": "тот"},
+        {"id": "en_eth_mother", "text": "mother", "ipa": "/ˈmʌðə/", "gloss": "мать"},
+        {"id": "en_eth_breathe", "text": "breathe", "ipa": "/briːð/", "gloss": "дышать"}
+      ]
+    },
+    {
+      "id": "en_w",
+      "title": "Звук /w/",
+      "short": "/w/",
+      "description": "Губно-велярный аппроксимант. Типичная замена — губно-зубной [в].",
+      "criteria": ["articulation", "tongue", "lips"],
+      "recommendation": "Упражнения на округление губ: губы вытянуты в трубочку, нижняя губа не касается верхних зубов; контраст /w/ — /v/.",
+      "items": [
+        {"id": "en_w_water", "text": "water", "ipa": "/ˈwɔːtə/", "gloss": "вода"},
+        {"id": "en_w_window", "text": "window", "ipa": "/ˈwɪndəʊ/", "gloss": "окно"},
+        {"id": "en_w_world", "text": "world", "ipa": "/wɜːld/", "gloss": "мир"},
+        {"id": "en_w_west_vest", "text": "west — vest", "tts": "west. vest.", "ipa": "/west/ — /vest/", "gloss": "запад — жилет"}
+      ]
+    },
+    {
+      "id": "en_i_ii",
+      "title": "Противопоставление /ɪ/ — /iː/",
+      "short": "/ɪ/–/iː/",
+      "description": "Краткий ненапряжённый /ɪ/ и долгий напряжённый /iː/. В русском языке долгота и напряжённость гласных не различают слова, поэтому пары сливаются.",
+      "criteria": ["articulation", "tongue", "lips"],
+      "recommendation": "Упражнения на минимальные пары: /iː/ — язык выше и продвинут вперёд, губы растянуты, звук долгий; /ɪ/ — язык ниже, звук краткий и расслабленный.",
+      "items": [
+        {"id": "en_i_ship_sheep", "text": "ship — sheep", "tts": "ship. sheep.", "ipa": "/ʃɪp/ — /ʃiːp/", "gloss": "корабль — овца"},
+        {"id": "en_i_live_leave", "text": "live — leave", "tts": "live. leave.", "ipa": "/lɪv/ — /liːv/", "gloss": "жить — уходить"},
+        {"id": "en_i_bit_beat", "text": "bit — beat", "tts": "bit. beat.", "ipa": "/bɪt/ — /biːt/", "gloss": "кусочек — бить"}
+      ]
+    },
+    {
+      "id": "en_ae_e",
+      "title": "Противопоставление /æ/ — /e/",
+      "short": "/æ/–/e/",
+      "description": "Открытый /æ/ и более закрытый /e/. Русскоязычные часто произносят оба как [э].",
+      "criteria": ["articulation", "tongue", "lips"],
+      "recommendation": "Упражнения на раскрытие рта: для /æ/ нижняя челюсть опущена заметно сильнее, чем для /e/; минимальные пары bad — bed, man — men.",
+      "items": [
+        {"id": "en_ae_bad_bed", "text": "bad — bed", "tts": "bad. bed.", "ipa": "/bæd/ — /bed/", "gloss": "плохой — кровать"},
+        {"id": "en_ae_man_men", "text": "man — men", "tts": "man. men.", "ipa": "/mæn/ — /men/", "gloss": "мужчина — мужчины"},
+        {"id": "en_ae_pan_pen", "text": "pan — pen", "tts": "pan. pen.", "ipa": "/pæn/ — /pen/", "gloss": "сковорода — ручка"}
+      ]
+    },
+    {
+      "id": "en_ng",
+      "title": "Звук /ŋ/",
+      "short": "/ŋ/",
+      "description": "Заднеязычный носовой согласный. Типичная ошибка — замена на [н] или добавление [г]/[к].",
+      "criteria": ["articulation", "tongue"],
+      "recommendation": "Упражнения на заднеязычную смычку: задняя часть языка прижата к мягкому нёбу, кончик языка опущен; контраст sin — sing.",
+      "items": [
+        {"id": "en_ng_sing", "text": "sing", "ipa": "/sɪŋ/", "gloss": "петь"},
+        {"id": "en_ng_long", "text": "long", "ipa": "/lɒŋ/", "gloss": "длинный"},
+        {"id": "en_ng_sin_sing", "text": "sin — sing", "tts": "sin. sing.", "ipa": "/sɪn/ — /sɪŋ/", "gloss": "грех — петь"}
+      ]
+    }
+  ]
+}

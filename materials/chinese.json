@@ -1,0 +1,74 @@
+{
+  "language": "zh",
+  "title": "Китайский язык (путунхуа)",
+  "tts_lang": "zh-CN",
+  "note": "Транскрипция IPA дана в широкой записи; тоны обозначены цифрами по шкале Чжао Юаньжэня (55, 35, 214, 51).",
+  "phenomena": [
+    {
+      "id": "zh_aspiration",
+      "title": "Придыхательные и непридыхательные согласные",
+      "short": "pʰ/p, tʰ/t, kʰ/k",
+      "description": "В путунхуа смычные различаются придыханием, а не звонкостью: b /p/ — p /pʰ/, d /t/ — t /tʰ/, g /k/ — k /kʰ/. Русскоязычные подменяют это противопоставление парой «звонкий — глухой».",
+      "criteria": ["articulation", "aspiration", "voicing"],
+      "recommendation": "Упражнения на контраст p/pʰ, t/tʰ, k/kʰ: непридыхательные — глухие, без голоса и без выдоха; придыхательные — с сильной воздушной струёй (проверка листком бумаги у губ).",
+      "items": [
+        {"id": "zh_asp_ba", "hanzi": "爸", "pinyin": "bà", "ipa": "/pa⁵¹/", "gloss": "папа"},
+        {"id": "zh_asp_pa", "hanzi": "怕", "pinyin": "pà", "ipa": "/pʰa⁵¹/", "gloss": "бояться"},
+        {"id": "zh_asp_da", "hanzi": "大", "pinyin": "dà", "ipa": "/ta⁵¹/", "gloss": "большой"},
+        {"id": "zh_asp_ta", "hanzi": "踏", "pinyin": "tà", "ipa": "/tʰa⁵¹/", "gloss": "ступать"},
+        {"id": "zh_asp_ge", "hanzi": "哥", "pinyin": "gē", "ipa": "/kɤ⁵⁵/", "gloss": "старший брат"},
+        {"id": "zh_asp_ke", "hanzi": "科", "pinyin": "kē", "ipa": "/kʰɤ⁵⁵/", "gloss": "наука"}
+      ]
+    },
+    {
+      "id": "zh_retroflex",
+      "title": "Ретрофлексные и альвеолярные согласные",
+      "short": "zh/z, ch/c, sh/s",
+      "description": "Ретрофлексные zh /ʈʂ/, ch /ʈʂʰ/, sh /ʂ/ произносятся с загнутым назад кончиком языка; альвеолярные z /ts/, c /tsʰ/, s /s/ — с кончиком языка у зубов.",
+      "criteria": ["articulation", "tongue", "aspiration"],
+      "recommendation": "Упражнения на положение кончика языка: для zh, ch, sh кончик языка поднят и отведён к твёрдому нёбу; для z, c, s — у нижних зубов; пары zhi/zi, chi/ci, shi/si.",
+      "items": [
+        {"id": "zh_ret_zhi", "hanzi": "知", "pinyin": "zhī", "ipa": "/ʈʂɻ̩⁵⁵/", "gloss": "знать"},
+        {"id": "zh_ret_zi", "hanzi": "资", "pinyin": "zī", "ipa": "/tsɹ̩⁵⁵/", "gloss": "средства"},
+        {"id": "zh_ret_chi", "hanzi": "池", "pinyin": "chí", "ipa": "/ʈʂʰɻ̩³⁵/", "gloss": "пруд"},
+        {"id": "zh_ret_ci", "hanzi": "词", "pinyin": "cí", "ipa": "/tsʰɹ̩³⁵/", "gloss": "слово"},
+        {"id": "zh_ret_shi", "hanzi": "是", "pinyin": "shì", "ipa": "/ʂɻ̩⁵¹/", "gloss": "быть"},
+        {"id": "zh_ret_si", "hanzi": "四", "pinyin": "sì", "ipa": "/sɹ̩⁵¹/", "gloss": "четыре"}
+      ]
+    },
+    {
+      "id": "zh_tones",
+      "title": "Четыре тона и нейтральный тон",
+      "short": "тоны",
+      "description": "Первый тон — высокий ровный (55), второй — восходящий (35), третий — нисходяще-восходящий (214), четвёртый — нисходящий (51); нейтральный тон — краткий, без собственного контура.",
+      "criteria": ["articulation", "tones"],
+      "recommendation": "Упражнения на воспроизведение тональных контуров: серия mā — má — mǎ — mà, сопоставление своего контура высоты голоса с эталонным в тренажёре.",
+      "items": [
+        {"id": "zh_tone_ma1", "hanzi": "妈", "pinyin": "mā", "ipa": "/ma⁵⁵/", "gloss": "мама", "tone": 1},
+        {"id": "zh_tone_ma2", "hanzi": "麻", "pinyin": "má", "ipa": "/ma³⁵/", "gloss": "конопля", "tone": 2},
+        {"id": "zh_tone_ma3", "hanzi": "马", "pinyin": "mǎ", "ipa": "/ma²¹⁴/", "gloss": "лошадь", "tone": 3},
+        {"id": "zh_tone_ma4", "hanzi": "骂", "pinyin": "mà", "ipa": "/ma⁵¹/", "gloss": "ругать", "tone": 4},
+        {"id": "zh_tone_mama", "hanzi": "妈妈", "pinyin": "māma", "ipa": "/ma⁵⁵ ma/", "gloss": "мама (нейтральный тон во втором слоге)"},
+        {"id": "zh_tone_baba", "hanzi": "爸爸", "pinyin": "bàba", "ipa": "/pa⁵¹ pa/", "gloss": "папа (нейтральный тон во втором слоге)"}
+      ]
+    },
+    {
+      "id": "zh_initials_finals",
+      "title": "Инициали и финали",
+      "short": "инициали / финали",
+      "description": "Палатальные j /tɕ/, q /tɕʰ/, x /ɕ/, инициаль r /ʐ/, огублённый ü /y/, гласный e /ɤ/, противопоставление финалей -n / -ng.",
+      "criteria": ["articulation", "tongue", "lips"],
+      "recommendation": "Упражнения на повторение слогов: ü — язык как для [и], губы как для [у]; -n — кончик языка у альвеол, -ng — задняя часть языка у мягкого нёба; j, q, x — средняя часть спинки языка у твёрдого нёба.",
+      "items": [
+        {"id": "zh_if_nv", "hanzi": "女", "pinyin": "nǚ", "ipa": "/ny²¹⁴/", "gloss": "женщина"},
+        {"id": "zh_if_yu", "hanzi": "鱼", "pinyin": "yú", "ipa": "/y³⁵/", "gloss": "рыба"},
+        {"id": "zh_if_qi", "hanzi": "七", "pinyin": "qī", "ipa": "/tɕʰi⁵⁵/", "gloss": "семь"},
+        {"id": "zh_if_xi", "hanzi": "西", "pinyin": "xī", "ipa": "/ɕi⁵⁵/", "gloss": "запад"},
+        {"id": "zh_if_ren", "hanzi": "人", "pinyin": "rén", "ipa": "/ʐən³⁵/", "gloss": "человек"},
+        {"id": "zh_if_e", "hanzi": "饿", "pinyin": "è", "ipa": "/ɤ⁵¹/", "gloss": "голодный"},
+        {"id": "zh_if_shen", "hanzi": "身", "pinyin": "shēn", "ipa": "/ʂən⁵⁵/", "gloss": "тело"},
+        {"id": "zh_if_sheng", "hanzi": "生", "pinyin": "shēng", "ipa": "/ʂəŋ⁵⁵/", "gloss": "рождаться"}
+      ]
+    }
+  ]
+}
