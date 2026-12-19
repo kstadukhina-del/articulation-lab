@@ -74,3 +74,38 @@ def test_profile_form_creates_participant():
     assert not at.exception
     person = db.get_participant_by_code("T-100")
     assert person and person["grp"] == config.GROUP_SINO and person["is_demo"] == 0
+
+
+def _wav_bytes() -> bytes:
+    import io
+    import wave
+
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(16000)
+        w.writeframes(b"\x00\x00" * 1600)
+    return buf.getvalue()
+
+
+def test_diagnostics_navigation_survives_stale_selectbox_value():
+    """После сохранения записи подпись задания меняется, и браузер может прислать строку."""
+    pid = db.save_participant("NAV-01", config.GROUP_ANGLO, "B1", "HSK 1")
+    at = _run("diag_en", pid)
+    pos = f"diag_pos_en_pre_{pid}"
+    assert at.session_state[pos] == 0
+
+    at.button(key=f"{pos}_next").click().run()
+    assert not at.exception, at.exception
+    assert at.session_state[pos] == 1
+
+    db.save_recording(pid, materials.items("en")[1]["id"], "pre", _wav_bytes())
+    at.session_state[pos] = "2. устаревшая подпись"
+    at.button(key=f"{pos}_next").click().run()
+    assert not at.exception, at.exception
+    assert at.session_state[pos] == 1
+
+    at.button(key=f"{pos}_prev").click().run()
+    assert not at.exception, at.exception
+    assert at.session_state[pos] == 0

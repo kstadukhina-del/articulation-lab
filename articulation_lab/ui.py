@@ -308,7 +308,22 @@ def item_card(item: dict) -> None:
 
 # --- Диагностика (первичная и повторная) --------------------------------------
 def _shift(key: str, delta: int, total: int) -> None:
-    st.session_state[key] = min(max(st.session_state.get(key, 0) + delta, 0), total - 1)
+    st.session_state[key] = min(max(_as_index(st.session_state.get(key), total) + delta, 0), total - 1)
+
+
+def _as_index(value, total: int) -> int:
+    """Номер задания из состояния сессии; всё, что не является номером, считаем нулём."""
+    if isinstance(value, bool) or not isinstance(value, int):
+        return 0
+    return min(max(value, 0), total - 1)
+
+
+def _picked(idx_key: str, widget_key: str, total: int) -> None:
+    value = st.session_state.get(widget_key)
+    # После сохранения записи подпись задания получает отметку, и браузер может прислать
+    # старую подпись строкой вместо номера. Такое значение игнорируем.
+    if isinstance(value, int) and not isinstance(value, bool):
+        st.session_state[idx_key] = _as_index(value, total)
 
 
 def render_diagnostics(lang: str, stage: str, person: dict) -> None:
@@ -319,23 +334,29 @@ def render_diagnostics(lang: str, stage: str, person: dict) -> None:
     done = db.recorded_items(pid, stage) & {it["id"] for it in items}
 
     st.progress(len(done) / total, text=f"Записано заданий: {len(done)} из {total}")
-    idx_key = f"diag_idx_{lang}_{stage}_{pid}"
+    # Номер задания хранится отдельно от виджета: значение самого списка зависит от подписей.
+    idx_key = f"diag_pos_{lang}_{stage}_{pid}"
+    widget_key = f"diag_pick_{lang}_{stage}_{pid}"
     if idx_key not in st.session_state:  # начинаем с первого незаписанного задания
         todo = [i for i, it in enumerate(items) if it["id"] not in done]
         st.session_state[idx_key] = todo[0] if todo else 0
+    idx = _as_index(st.session_state[idx_key], total)
+    st.session_state[idx_key] = idx
+    st.session_state[widget_key] = idx
 
     nav = st.columns([1, 4, 1])
     nav[0].button("← Назад", key=f"{idx_key}_prev", on_click=_shift, args=(idx_key, -1, total),
                   width="stretch")
     nav[1].selectbox(
-        "Задание", list(range(total)), key=idx_key, label_visibility="collapsed",
+        "Задание", list(range(total)), key=widget_key, label_visibility="collapsed",
         format_func=lambda i: f"{i + 1}. {materials.item_label(items[i])}"
                               f"{'  ✓' if items[i]['id'] in done else ''}",
+        on_change=_picked, args=(idx_key, widget_key, total),
     )
     nav[2].button("Далее →", key=f"{idx_key}_next", on_click=_shift, args=(idx_key, 1, total),
                   width="stretch")
 
-    item = items[st.session_state[idx_key]]
+    item = items[idx]
     left, right = st.columns([5, 6], gap="large")
     with left:
         item_card(item)
