@@ -56,3 +56,15 @@ def test_exercises_reference_existing_phenomena():
 def test_tone_items():
     tones = sorted(it["tone"] for it in materials.items("zh") if it.get("tone"))
     assert tones == [1, 2, 3, 4]
+
+
+def test_audio_source_label(tmp_path, monkeypatch):
+    from articulation_lab import config, materials
+
+    monkeypatch.setattr(config, "DICTOR_AUDIO_DIR", tmp_path)
+    assert materials.audio_source("en_theta_think") is None
+    (tmp_path / "sources.json").write_text('{"en_theta_think": "синтезированная речь"}', encoding="utf-8")
+    assert materials.audio_source("en_theta_think") == "синтезированная речь"
+    assert materials.audio_source("zh_tone_ma1") is None
+    (tmp_path / "sources.json").write_text("не json", encoding="utf-8")
+    assert materials.audio_source("en_theta_think") is None

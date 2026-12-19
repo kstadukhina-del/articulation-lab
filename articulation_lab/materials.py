@@ -102,3 +102,16 @@ def dictor_audio(item_id: str) -> Path | None:
         if path.exists():
             return path
     return None
+
+
+def audio_source(item_id: str) -> str | None:
+    """Подпись источника файла-образца из materials/audio/sources.json, если она задана."""
+    path = config.DICTOR_AUDIO_DIR / "sources.json"
+    if not path.exists():
+        return None
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    label = data.get(item_id) if isinstance(data, dict) else None
+    return label if isinstance(label, str) and label.strip() else None

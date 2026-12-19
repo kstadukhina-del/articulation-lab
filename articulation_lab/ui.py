@@ -202,7 +202,7 @@ def sample_player(item_id: str, text: str, lang: str) -> None:
     dictor = materials.dictor_audio(item_id)
     if dictor is not None:
         st.audio(dictor.read_bytes())
-        st.caption("Образец: запись диктора")
+        st.caption(f"Образец: {materials.audio_source(item_id) or 'запись диктора'}")
         return
     page = _TTS_HTML.replace("__TEXT__", json.dumps(text)).replace(
         "__LANG__", json.dumps(materials.tts_lang(lang)))
@@ -215,9 +215,10 @@ def sample_player(item_id: str, text: str, lang: str) -> None:
 
 def sample_source_note() -> None:
     st.caption(
-        "Источник образцов: встроенный синтез речи вашего компьютера (работает локально, без сети). "
-        "Это не запись носителя языка. Если в папку materials/audio положена запись диктора, "
-        "проигрывается она."
+        "Источник образцов подписан под каждым проигрывателем. Файлы из папки materials/audio — "
+        "заранее подготовленные записи или синтезированная речь; если файла нет, образец озвучивает "
+        "встроенный синтез речи вашего компьютера. Синтезированная речь — не запись носителя языка. "
+        "Во время работы приложение к сети не обращается."
     )
 
 
