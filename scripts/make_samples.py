@@ -9,6 +9,7 @@
 Запуск:
     python scripts/make_samples.py --voices            # показать доступные голоса
     python scripts/make_samples.py --en-voice ID --zh-voice ID
+    python scripts/make_samples.py --exercises --skip-test-items --en-voice ID --zh-voice ID
 """
 from __future__ import annotations
 
@@ -80,6 +81,10 @@ def main() -> None:
     ap.add_argument("--en-voice-name", default="")
     ap.add_argument("--zh-voice-name", default="")
     ap.add_argument("--model", default="eleven_flash_v2_5")
+    ap.add_argument("--en-model", help="модель для английского; по умолчанию --model")
+    ap.add_argument("--zh-model", help="модель для китайского; по умолчанию --model")
+    ap.add_argument("--exercises", action="store_true", help="озвучить упражнения тренажёра")
+    ap.add_argument("--skip-test-items", action="store_true", help="не трогать задания теста")
     ap.add_argument("--format", default="mp3_44100_128")
     ap.add_argument("--only", nargs="*", help="идентификаторы заданий; по умолчанию все")
     ap.add_argument("--force", action="store_true", help="перезаписать существующие файлы")
@@ -88,6 +93,7 @@ def main() -> None:
     if args.voices:
         list_voices(key)
         return
+    args.models = {"en": args.en_model or args.model, "zh": args.zh_model or args.model}
 
     out = config.DICTOR_AUDIO_DIR
     out.mkdir(parents=True, exist_ok=True)
@@ -96,21 +102,51 @@ def main() -> None:
     ext = ".mp3" if args.format.startswith("mp3") else ".pcm"
     for lang, voice, voice_name in (("en", args.en_voice, args.en_voice_name),
                                     ("zh", args.zh_voice, args.zh_voice_name)):
-        if not voice:
+        if not voice or args.skip_test_items:
             continue
+        model = args.models[lang]
         for item in materials.items(lang):
             if args.only and item["id"] not in args.only:
                 continue
             target = out / f"{item['id']}{ext}"
             if target.exists() and not args.force:
                 continue
-            audio = synthesize(key, materials.item_tts_text(item), voice, args.model, lang, args.format)
+            audio = synthesize(key, materials.item_tts_text(item), voice, model, lang, args.format)
             target.write_bytes(audio)
             name = f", голос {voice_name}" if voice_name else ""
-            sources[item["id"]] = (f"синтезированная речь ElevenLabs (модель {args.model}{name}), "
+            sources[item["id"]] = (f"синтезированная речь ElevenLabs (модель {model}{name}), "
                                    "не запись носителя языка")
             print(item["id"], len(audio))
             time.sleep(0.4)
+    if args.exercises:  # упражнения тренажёра: совпадающие слова берём из уже готовых образцов теста
+        ready = {(lang, materials.item_tts_text(it)): it["id"]
+                 for lang in ("en", "zh") for it in materials.items(lang)}
+        voices = {"en": (args.en_voice, args.en_voice_name), "zh": (args.zh_voice, args.zh_voice_name)}
+        for ex in materials.exercises():
+            lang = ex["language"]
+            voice, voice_name = voices[lang]
+            for item in ex["items"]:
+                if args.only and item["id"] not in args.only:
+                    continue
+                target = out / f"{item['id']}{ext}"
+                if target.exists() and not args.force:
+                    continue
+                twin = ready.get((lang, item["tts"]))
+                twin_file = out / f"{twin}{ext}" if twin else None
+                if twin_file is not None and twin_file.exists() and twin in sources:
+                    target.write_bytes(twin_file.read_bytes())
+                    sources[item["id"]] = sources[twin]
+                    print(item["id"], "=", twin)
+                    continue
+                if not voice:
+                    continue
+                audio = synthesize(key, item["tts"], voice, args.models[lang], lang, args.format)
+                target.write_bytes(audio)
+                name = f", голос {voice_name}" if voice_name else ""
+                sources[item["id"]] = (f"синтезированная речь ElevenLabs (модель {args.models[lang]}{name}), "
+                                       "не запись носителя языка")
+                print(item["id"], len(audio))
+                time.sleep(0.4)
     sources_path.write_text(json.dumps(sources, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
                             encoding="utf-8")
 
